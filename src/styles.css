@@ -105,12 +105,129 @@ input {
 }
 
 .canvas-wrap {
+  position: relative;
   min-height: 520px;
   border-radius: 24px;
   overflow: hidden;
   border: 1px solid var(--panel-border);
   box-shadow: var(--shadow);
   background: #120a07;
+}
+
+.panel-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  align-items: stretch;
+}
+
+.play-btn {
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #34b84a, #1f3d6b);
+  color: white;
+  padding: 0.55rem 0.95rem;
+  cursor: pointer;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.play-btn.active {
+  background: linear-gradient(135deg, #8b1e3f, #d4af37);
+}
+
+.play-note {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: 14px;
+  border: 1px solid rgba(52, 184, 74, 0.35);
+  background: rgba(52, 184, 74, 0.1);
+  color: var(--gold-soft);
+  line-height: 1.45;
+}
+
+.play-note kbd {
+  display: inline-block;
+  margin: 0 0.12rem;
+  padding: 0.05rem 0.35rem;
+  border-radius: 6px;
+  border: 1px solid rgba(231, 197, 106, 0.35);
+  background: rgba(0, 0, 0, 0.28);
+  font-size: 0.85rem;
+}
+
+.play-hud {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 2;
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 14px;
+  background: rgba(16, 8, 5, 0.72);
+  border: 1px solid rgba(231, 197, 106, 0.28);
+  backdrop-filter: blur(8px);
+  color: var(--gold-soft);
+  pointer-events: none;
+}
+
+.play-hud strong {
+  color: #fff;
+}
+
+.play-hud span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.touch-pad {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 2;
+  width: 148px;
+  height: 148px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 0.35rem;
+  touch-action: none;
+}
+
+.touch-btn {
+  border: 1px solid rgba(231, 197, 106, 0.35);
+  border-radius: 16px;
+  background: rgba(16, 8, 5, 0.72);
+  color: var(--gold-soft);
+  font-size: 1.2rem;
+  cursor: pointer;
+  user-select: none;
+  backdrop-filter: blur(8px);
+}
+
+.touch-btn:active {
+  background: rgba(231, 197, 106, 0.22);
+}
+
+.touch-up {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.touch-left {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.touch-down {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.touch-right {
+  grid-column: 3;
+  grid-row: 2;
 }
 
 .panel {

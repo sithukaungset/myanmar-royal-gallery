@@ -9,11 +9,13 @@ type ChatMessage = {
 
 type Props = {
   selectedId: string | null
+  playMode: boolean
+  onPlayToggle: () => void
   onSelect: (id: string) => void
   onClose: () => void
 }
 
-export function FigurePanel({ selectedId, onSelect, onClose }: Props) {
+export function FigurePanel({ selectedId, playMode, onPlayToggle, onSelect, onClose }: Props) {
   const figure = useMemo(
     () => figures.find((item) => item.id === selectedId) ?? null,
     [selectedId],
@@ -92,10 +94,28 @@ export function FigurePanel({ selectedId, onSelect, onClose }: Props) {
           <p className="title-mm">{figure.titleMm}</p>
           <p className="era">{figure.eraEn}</p>
         </div>
-        <button type="button" className="ghost" onClick={onClose} aria-label="Close panel">
-          Close
-        </button>
+        <div className="panel-actions">
+          <button
+            type="button"
+            className={playMode ? 'play-btn active' : 'play-btn'}
+            onClick={onPlayToggle}
+          >
+            {playMode ? 'Stop play' : 'Play as character'}
+          </button>
+          <button type="button" className="ghost" onClick={onClose} aria-label="Close panel">
+            Close
+          </button>
+        </div>
       </div>
+
+      {playMode && (
+        <p className="play-note">
+          You are controlling {figure.nameEn}. Use <kbd>W</kbd>
+          <kbd>A</kbd>
+          <kbd>S</kbd>
+          <kbd>D</kbd> or arrow keys. On phone, use the on-screen pad.
+        </p>
+      )}
 
       <section className="bio">
         <p>{figure.bioEn}</p>

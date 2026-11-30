@@ -7,6 +7,7 @@ Interactive homepage gallery of stylized 3D figures representing Myanmar kings, 
 - Orbit / zoom a dark teak-and-gold royal hall
 - Click a figure to open English + Burmese biography
 - Chat with each figure using keyword-aware replies
+- **Play mode**: control any figure with WASD / arrow keys or the on-screen pad
 
 ## Figures
 
